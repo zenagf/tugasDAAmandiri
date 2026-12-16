@@ -20,6 +20,7 @@
       <h2>Sesi</h2>
       <a href="#varian">Pemeriksaan varian</a>
       <a href="#soal-1a">Soal 1a · KP = 56</a>
+      <a href="#soal-1a-q">Soal 1a · KQ = 15</a>
     </nav>
   </aside>
 
@@ -71,6 +72,23 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai hasil verifikasi karena urutan indeks dan jumlah probe pada binary search sesuai dengan hitungan manual saya. Saya menyesuaikan judul kolom dan menambahkan tabel interpolation search untuk KP = 56 agar sesuai dengan Soal 1a.</p>
+      </section>
+    </article>
+    <article id="soal-1a-q" tabindex="-1" aria-labelledby="judul-1a-q">
+      <h2 id="judul-1a-q">Soal 1a · KQ = 15</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut yg Q buat KQ=15 (binary sm interpolation jg, 1-based). td pas ku liat sekilas keknya interpolation di Q bakal lama gr2 ujungnya 2048 ya? tolong bikinin 2 tabelnya sekalian jelasin kenapa di P cepet tp di Q lemot (kaitin sm sebaran data &amp; variable-size-decrease).</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Keduanya menemukan 15 di indeks 10. Binary search memeriksa indeks 6, 9, 11, lalu 10 (4 probe). Interpolation search memeriksa indeks 1 sampai 10 secara berurutan (10 probe).</p>
+        <p>Pada P, selisih antarangka hanya 6 sampai 8. Perkiraan pertama jatuh di indeks 6, tepat sebelum posisi 56. Pada Q, sebelas nilai pertama hanya berkisar dari 2 sampai 17, lalu nilainya melonjak ke 2048. Akibatnya, mid pertama adalah 1 + ⌊143 / 2046⌋ = 1. Sampai 15 ditemukan, mid selalu sama dengan i.</p>
+        <p>Itulah sifat <em>variable-size decrease</em>. Jumlah kandidat yang tersisih bergantung pada hasil interpolasi. Probe pertama menyingkirkan enam kandidat pada P dan hanya satu pada Q.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai kedua tabel karena urutan probe memperlihatkan pengaruh nilai 2048 pada pencarian di Q. Saya merapikan beberapa kalimat agar penjelasan tentang perbedaan sebaran data P dan Q lebih enak dibaca.</p>
       </section>
     </article>
     <footer lang="en">
