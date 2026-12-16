@@ -22,6 +22,7 @@
       <a href="#soal-1a">Soal 1a · KP = 56</a>
       <a href="#soal-1a-q">Soal 1a · KQ = 15</a>
       <a href="#soal-1b">Soal 1b · Perbaikan kode</a>
+      <a href="#soal-2a">Soal 2a · Branch and bound</a>
     </nav>
   </aside>
 
@@ -109,6 +110,25 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya hanya memakai perbaikan untuk mencegah perulangan tak berujung, pembagian dengan nol, dan akses indeks di luar rentang. Saya menolak saran mengganti nama variabel agar kode mudah dibandingkan dengan kode asli di soal.</p>
+      </section>
+    </article>
+    <article id="soal-2a" tabindex="-1" aria-labelledby="judul-2a">
+      <h2 id="judul-2a">Soal 2a · Branch and bound</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut soal 2a branch and bound, d2=1. reduksi baris dapet 17 trus kolom 1 jd c^ akar 18 bener ga? tolong lanjutin matriks tiap simpul-E, hitung c^ semua anak sm pohon ruang status sesuai aturan di pdf.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Benar, minimum barisnya 9 + 2 + 3 + 3 = 17. Hanya kolom 1 yang masih perlu dikurangi 1, jadi ĉ(1) = 18.</p>
+        <p>Untuk setiap anak, tambahkan nilai sel dari matriks tereduksi induk dan jumlah reduksi ulang ke batas induk. Dari akar, simpul 2 sampai 5 mendapat batas 20, 36, 28, dan 24. Simpul 2 dipilih lebih dulu.</p>
+        <p>Setelah simpul 2 dibuka, anak termurahnya bernilai 28. Simpul 5 masih hidup dengan nilai 24, jadi aturan <em>least cost</em> memilih simpul 5 berikutnya.</p>
+        <p>Urutan simpul-E adalah 1 → 2 → 5 → 10 → 13 → 14. Jalur solusi melewati 1 → 5 → 10 → 13 → 14. Pencarian berhenti ketika daun 14 dipilih. Totalnya 14 simpul termasuk akar.</p>
+        <p>Dari 24 kemungkinan penugasan, hanya satu yang mencapai 26 jam, yaitu a → 4, b → 2, c → 3, d → 1. Ongkosnya 9 + 2 + 3 + 12 = 26 jam.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Hasil reduksi awal 17 + 1 = 18 dipertahankan karena sesuai dengan hitungan manual. AI membantu menghitung batas setiap anak dan menyusun pohon ruang status. Hasilnya dicek dengan membandingkan semua 24 penugasan.</p>
       </section>
     </article>
     <footer lang="en">
