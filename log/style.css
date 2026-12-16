@@ -42,7 +42,8 @@ body:has(#soal-1a:target) a[href="#soal-1a"],
 body:has(#soal-1a-q:target) a[href="#soal-1a-q"],
 body:has(#soal-1b:target) a[href="#soal-1b"],
 body:has(#soal-2a:target) a[href="#soal-2a"],
-body:has(#soal-3a:target) a[href="#soal-3a"] {
+body:has(#soal-3a:target) a[href="#soal-3a"],
+body:has(#soal-4:target) a[href="#soal-4"] {
   background: var(--ink);
   color: white;
 }
@@ -82,7 +83,7 @@ footer {
 footer strong, footer span { white-space: nowrap; }
 footer div span { display: inline-block; }
 
-@media screen and (min-width: 45rem) {
+@media screen and (min-width: 45rem) and (min-height: 30rem) {
   nav { position: sticky; top: var(--gap); }
 }
 

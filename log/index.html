@@ -24,6 +24,7 @@
       <a href="#soal-1b">Soal 1b · Perbaikan kode</a>
       <a href="#soal-2a">Soal 2a · Branch and bound</a>
       <a href="#soal-3a">Soal 3a · UCS dan A*</a>
+      <a href="#soal-4">Soal 4 · Runut-balik</a>
     </nav>
   </aside>
 
@@ -158,6 +159,24 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai kedua tabel untuk membandingkan urutan ekspansi UCS dan A*. Saya membetulkan notasi jalur dalam agenda agar sesuai dengan contoh di PDF. Jalur sebelum simpul terakhir ditulis sebagai subskrip, lalu waktu tempuh g ditulis setelah tanda hubung, misalnya <span>D<sub>SA</sub>-16</span>.</p>
+      </section>
+    </article>
+    <article id="soal-4" tabindex="-1" aria-labelledby="judul-4">
+      <h2 id="judul-4">Soal 4 · Runut-balik</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut soal 4 (30 poin). repo final project tim DAA-ku ada di local project i think atau di repo gh. karena d1=3, d1 mod 4 = 3 (pencarian rute: status, aksi, uji tujuan, ongkos g, heuristik h + alasan admissible). cek dulu algoritma utama di repo timku itu apa kalo udah termasuk pencarian rute atau ga cocok diterapin (sertain argumen teknisnya), geser ke 0 (runut-balik: vektor solusi, ruang solusi, fungsi pembangkit, fungsi pembatas) sesuai aturan pdf. tulis judul artikel &amp; link reponya, trus rumuskan persoalan proyek secara formal di PB itu sm hitung manual pake 1 instansi kecil (n=5 atau 6) dari data proyek.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Artikel tim berjudul <cite>Route Circuity and Search Effort on Surakarta Roads</cite>. Di <a href="https://github.com/zenagf/projekDAA11/blob/1ca4d25c9bd6bf5158636956db85e315a60ec04f/scripts/search_core.py#L132-L190">repo Kelompok 11</a>, Dijkstra memilih simpul dengan g terkecil dan A* memakai g + h dengan jarak Haversine sebagai h. Keduanya sudah termasuk pencarian rute, jadi PB bergeser dari 3 ke 0, yaitu runut-balik.</p>
+        <p>Vektor solusi berisi urutan simpul dari asal ke tujuan. Ruang solusinya mencakup semua lintasan berarah tanpa simpul berulang. Fungsi pembangkit mencoba tetangga di <code>G.adj[u]</code> menurut ID OSM. Fungsi pembatas menolak simpul yang sudah ada di jalur aktif atau cabang yang panjangnya sudah mencapai jarak terbaik.</p>
+        <p>Aku memilih enam simpul di sekitar potongan rute pasangan nomor 13. Seluruh 12 ruas berarah di antara simpul itu diambil dari <code>edges.csv</code>. Bobotnya memakai <code>length_m</code>.</p>
+        <p>Rute pertama melalui S → A → C → D → T sepanjang 116,833 m. Lewat S → A → C → B → T, jaraknya turun menjadi 114,451 m. Rute terpendek pada subgraf adalah S → B → T sepanjang 101,947 m. Cabang S → B → C → D sudah mencapai 108,073 m sebelum sampai di T, sehingga bisa dipangkas.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya menolak penggunaan contoh dataset umum dan meminta rumusan runut-balik yang langsung mengikuti struktur data di repo tim. Dengan begitu, saya bisa menelusuri ID simpul, arah ruas, dan panjang jalan pada hitungan manual ke <code>nodes.csv</code> dan <code>edges.csv</code>.</p>
       </section>
     </article>
     <footer lang="en">
