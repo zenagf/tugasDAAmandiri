@@ -32,16 +32,23 @@ nav a {
   display: block;
   padding: .65rem .8rem;
   border: var(--line);
-  background: var(--ink);
-  color: white;
+  color: inherit;
   font-weight: 600;
   text-decoration: none;
+}
+nav a + a { margin-top: .5rem; }
+body:not(:has(#soal-1a:target)) a[href="#varian"],
+body:has(#soal-1a:target) a[href="#soal-1a"] {
+  background: var(--ink);
+  color: white;
 }
 nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 main { display: flex; flex-direction: column; padding: var(--gap); }
 article { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
+article + article { border-top: 1px solid #bbb; padding-top: var(--gap); }
+article > h2 { text-align: center; margin: 0; }
 time { text-align: center; font-size: .82rem; }
 section {
   width: fit-content;
@@ -70,13 +77,18 @@ footer {
 footer strong, footer span { white-space: nowrap; }
 footer div span { display: inline-block; }
 
+@media screen and (min-width: 45rem) {
+  nav { position: sticky; top: var(--gap); }
+}
+
 @media (max-width: 44rem) {
   body { display: block; margin: 0; border: 0; }
   aside { border: 0; border-bottom: var(--line); }
   h1 { font-size: 1.4rem; }
   .student { margin-block: .85rem; }
   .student br:last-of-type { display: none; }
-  nav { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+  nav { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  nav a + a { margin-top: 0; }
   nav h2 { margin: 0; }
   section { max-width: 94%; padding: .85rem 1rem; }
 }

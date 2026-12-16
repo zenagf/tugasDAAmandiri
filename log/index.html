@@ -18,7 +18,8 @@
     </p>
     <nav aria-label="Sesi">
       <h2>Sesi</h2>
-      <a href="#varian" aria-current="location">Pemeriksaan varian</a>
+      <a href="#varian">Pemeriksaan varian</a>
+      <a href="#soal-1a">Soal 1a · KP = 56</a>
     </nav>
   </aside>
 
@@ -55,6 +56,21 @@
       <section lang="en">
         <h2>Codex</h2>
         <p>Correct. Soal 4 requires you to move to the next paradigm when your team’s algorithm already belongs to the assigned one. Dijkstra and A* both fall under <span lang="id">pencarian rute</span> (3), so you wrap around to <strong lang="id">runut-balik</strong> (0).</p>
+      </section>
+    </article>
+    <article id="soal-1a" tabindex="-1" aria-labelledby="judul-1a">
+      <h2 id="judul-1a">Soal 1a · KP = 56</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>aku td udah coba manual buat KP=56 dapet 3 probe di mid 6, 9, 7. skalian tambahin tabel interpolation search buat KP=56 jg dong, trus pastiin kolom tabelnya persis: langkah, i, j, mid, A(mid), keputusan.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Hitunganmu benar. Binary search memeriksa indeks 6, 9, lalu 7. Interpolation search hanya perlu dua probe. Setelah langkah pertama, i = 7 dan P[7] = 56, jadi rumus interpolasi langsung menghasilkan mid = 7.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai hasil verifikasi karena urutan indeks dan jumlah probe pada binary search sesuai dengan hitungan manual saya. Saya menyesuaikan judul kolom dan menambahkan tabel interpolation search untuk KP = 56 agar sesuai dengan Soal 1a.</p>
       </section>
     </article>
     <footer lang="en">
