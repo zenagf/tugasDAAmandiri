@@ -178,6 +178,24 @@
         <h2>Catatan penggunaan AI</h2>
         <p>Saya menolak penggunaan contoh dataset umum dan meminta rumusan runut-balik yang langsung mengikuti struktur data di repo tim. Dengan begitu, saya bisa menelusuri ID simpul, arah ruas, dan panjang jalan pada hitungan manual ke <code>nodes.csv</code> dan <code>edges.csv</code>.</p>
       </section>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>tinggal lanjutin bagian kedua soal 4 ya. pastiin link reponya ditulis lengkap <a href="https://github.com/zenagf/projekDAA11">https://github.com/zenagf/projekDAA11</a>. skrg bikinin kode python runut-balik (PB) trus run di instansi 6 simpul dari data-4/nodes.csv &amp; edges.csv tadi buat buktiin hasilnya (101,947 m) sm bandingin jumlah langkah/simpul yg diperiksa lawan Dijkstra dan A* asli tim di instansi yg sama.</p>
+        <p>lengkapi jg analisis kompleksitas waktu ketiganya, jelasin kenapa persoalan shortest path bobot non-negatif ini masuk kelas P (bukan NP-hard, walopun runut-balik worst-case eksponensial), kapan masing2 lebih tepat dipake, trus tarik riwayat git log commit-ku sendiri di repo projekDAA11 buat bukti kontribusi individu.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Aku menjalankan runut-balik dan kode asli tim untuk Dijkstra dan A* pada 6 simpul dan 12 ruas yang sama. Ketiganya menemukan <strong>S → B → T sepanjang 101,947 m</strong>.</p>
+        <p><strong>Runut-balik</strong> melakukan 11 kunjungan ke 6 simpul unik dan memeriksa 18 ruas. Dari 12 baris manual, satu calon dipangkas sebelum rekursi. Jalur S → B → C → D sudah mencapai 108,073 m.</p>
+        <p><strong>Dijkstra</strong> memproses S, A, B, C, T dan memeriksa 9 ruas. <strong>A*</strong> memproses S, B, T dan memeriksa 4 ruas. A* memilih B lebih dulu karena f(B) = 101,947 m lebih kecil dari f(A) = 108,927 m. Penghitung tim memasukkan S dan T, jadi ada 5 kunjungan untuk Dijkstra dan 3 untuk A*.</p>
+        <p>Runut-balik cocok untuk graf kecil atau batasan yang bergantung pada jalur. Waktu terburuknya faktorial, O(n!). Dengan <i>binary heap</i>, Dijkstra dan A* dengan heuristik konsisten sama-sama memiliki batas O((n + m) log n). Dijkstra cocok saat belum ada perkiraan jarak yang andal. A* cocok untuk satu tujuan dengan perkiraan yang informatif.</p>
+        <p>Untuk menentukan apakah ada rute sepanjang paling banyak K, cukup hitung jarak minimum dengan Dijkstra lalu bandingkan dengan K. Prosedur polinomial ini menempatkan versi keputusan di kelas P. Jika persoalan ini NP-hard melalui reduksi polinomial, akibatnya P = NP.</p>
+        <p>Riwayat <code>zenagf</code> memuat dua commit pada 2 Desember 2026. Commit <a href="https://github.com/zenagf/projekDAA11/commit/4a96d1c9fb7eabbe5e86f24e43efff628816c464">4a96d1c</a> mengimpor 34 berkas benchmark dan demo Surakarta. Commit <a href="https://github.com/zenagf/projekDAA11/commit/1ca4d25c9bd6bf5158636956db85e315a60ec04f">1ca4d25</a> menambahkan tautan demo di README.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai hasil benchmark untuk membandingkan ketiga algoritma. Saya mengecek ulang hash commit dan mencocokkan pembagian peran dengan riwayat Git asli. Saya hanya mencantumkan kontribusi yang bisa ditelusuri, yaitu memasukkan berkas proyek ke repo dan menambahkan tautan demo. Commit impor tidak merinci siapa yang menulis setiap fungsi.</p>
+      </section>
     </article>
     <footer lang="en">
       <div><strong>GPT-6.3 Astra</strong> <span>Extra High</span></div>
