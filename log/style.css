@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+
+body {
+  --ink: #171717;
+  --line: 2px solid var(--ink);
+  --gap: clamp(1rem, 2.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: clamp(14rem, 23%, 18rem) minmax(0, 1fr);
+  max-width: 76rem;
+  min-height: calc(100svh - 2 * var(--gap));
+  margin: var(--gap) max(var(--gap), (100% - 76rem) / 2);
+  border: var(--line);
+  color: var(--ink);
+  background: white;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: 1.65rem; letter-spacing: -.04em; line-height: 1.2; }
+h2 { font-size: .9rem; margin-bottom: .4rem; }
+aside {
+  border-right: var(--line);
+  padding: var(--gap) clamp(1rem, 2vw, 1.6rem);
+  font-size: .92rem;
+}
+
+.course, time, footer span { color: #555; }
+.course { margin-top: .3rem; font-size: .85rem; }
+.student { margin-block: 2rem 3rem; }
+.student strong { text-wrap: balance; }
+nav a {
+  display: block;
+  padding: .65rem .8rem;
+  border: var(--line);
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+main { display: flex; flex-direction: column; padding: var(--gap); }
+article { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
+time { text-align: center; font-size: .82rem; }
+section {
+  width: fit-content;
+  max-width: min(86%, 60ch);
+  padding: 1rem 1.25rem;
+  border: var(--line);
+  border-radius: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.prompt { justify-self: end; background: #f5f5f5; }
+strong[lang="id"] { white-space: nowrap; }
+p + p { margin-top: .75rem; }
+ul { list-style: none; padding: 0; }
+li { margin-top: .25rem; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 23rem);
+  margin: auto auto 0;
+  border: var(--line);
+  padding: .65rem 1rem;
+  font-size: .88rem;
+}
+
+@media (max-width: 44rem) {
+  body { display: block; margin: 0; border: 0; }
+  aside { border: 0; border-bottom: var(--line); }
+  h1 { font-size: 1.4rem; }
+  .student { margin-block: .85rem; }
+  .student br:last-of-type { display: none; }
+  nav { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+  nav h2 { margin: 0; }
+  section { max-width: 94%; padding: .85rem 1rem; }
+}
+
+@media print {
+  body { display: block; margin: 0; border: 0; }
+  aside { border: 0; }
+  .student { margin-block: 1rem 0; }
+  nav, footer { display: none; }
+  section { break-inside: avoid; }
+}
