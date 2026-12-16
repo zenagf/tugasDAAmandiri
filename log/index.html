@@ -23,6 +23,7 @@
       <a href="#soal-1a-q">Soal 1a · KQ = 15</a>
       <a href="#soal-1b">Soal 1b · Perbaikan kode</a>
       <a href="#soal-2a">Soal 2a · Branch and bound</a>
+      <a href="#soal-2b">Soal 2b · Program dinamis</a>
       <a href="#soal-3a">Soal 3a · UCS dan A*</a>
       <a href="#soal-4">Soal 4 · Runut-balik</a>
     </nav>
@@ -141,6 +142,25 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai perhitungan matriks tereduksi dari AI karena hasil reduksi akar 17 + 1 = 18 sesuai dengan hitungan manual saya. Saya menyesuaikan penomoran simpul dan aturan <em>tie-break</em> dengan ketentuan di PDF. Saya memberi nomor sesuai urutan pembangkitan dan mendahulukan nomor terkecil jika beberapa simpul hidup memiliki ĉ minimum yang sama.</p>
+      </section>
+    </article>
+    <article id="soal-2b" tabindex="-1" aria-labelledby="judul-2b">
+      <h2 id="judul-2b">Soal 2b · Program dinamis</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut soal 2b program dinamis ya. bikinin basis, rekurens, tabel semua f(k,S) sm j*, trus rekonstruksi penugasannya. bandingin jumlah status yg diperiksa sama brute force &amp; BnB buat n=4 dan n=20.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Misalkan S adalah himpunan kelas yang tersisa dan C(k, j) adalah ongkos asli untuk asisten ke-k di Kelas j. Basisnya <strong>f(5, ∅) = 0</strong>. Untuk setiap j di S, hitung C(k, j) + f(k + 1, S ∖ {j}). Nilai terkecil menjadi f(k, S) dan kelas yang dipilih menjadi j*.</p>
+        <p>Tabel dimulai dari himpunan kosong, lalu 4 status untuk d, 6 untuk c, 4 untuk b, dan 1 untuk a. Pada f(2, {2, 3, 4}), Kelas 2 dan 4 sama-sama memberi 18 jam. Aku memilih nomor kelas terkecil, yaitu 2. Status ini tidak dilalui pada jalur optimum.</p>
+        <p>Untuk a, keempat pilihan memberi 28, 36, 32, dan 26 jam. Ikuti j* dan hapus kelas terpilih di setiap langkah. Hasilnya <strong>a → 4, b → 2, c → 3, d → 1</strong> dengan total 9 + 2 + 3 + 12 = <strong>26 jam</strong>.</p>
+        <p>Untuk n = 4, brute force memeriksa 24 penugasan lengkap atau 65 simpul jika seluruh pohon dihitung. Branch and bound membangkitkan 14 simpul dan memilih 6 simpul-E. Program dinamis menghitung 16 status termasuk basis dan menguji 32 pilihan kelas.</p>
+        <p>Untuk n = 20, brute force mencoba 20! penugasan. Branch and bound membangkitkan paling sedikit 211 simpul dan bisa mencapai seluruh pohon jika semua batas sama. Jumlah tepatnya bergantung pada matriks ongkos. Program dinamis lebih mudah diperkirakan karena 2<sup>20</sup> status dan 20 × 2<sup>19</sup> pilihan berarti 1.048.576 status dan 10.485.760 pilihan kelas.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai tabel f(k, S) dan j* untuk merekonstruksi penugasan. Hasilnya sama dengan Soal 2a. Dalam perbandingan, saya memisahkan penugasan lengkap, simpul yang dibangkitkan, dan status unik karena ketiganya menghitung hal yang berbeda.</p>
       </section>
     </article>
     <article id="soal-3a" tabindex="-1" aria-labelledby="judul-3a">
