@@ -41,7 +41,8 @@ body:not(:has(article:not(#varian):target)) a[href="#varian"],
 body:has(#soal-1a:target) a[href="#soal-1a"],
 body:has(#soal-1a-q:target) a[href="#soal-1a-q"],
 body:has(#soal-1b:target) a[href="#soal-1b"],
-body:has(#soal-2a:target) a[href="#soal-2a"] {
+body:has(#soal-2a:target) a[href="#soal-2a"],
+body:has(#soal-3a:target) a[href="#soal-3a"] {
   background: var(--ink);
   color: white;
 }
@@ -63,6 +64,7 @@ section {
 }
 .prompt { justify-self: end; background: #f5f5f5; }
 strong[lang="id"] { white-space: nowrap; }
+span:has(> sub) { white-space: nowrap; }
 p + p { margin-top: .75rem; }
 ul { list-style: none; padding: 0; }
 li { margin-top: .25rem; }

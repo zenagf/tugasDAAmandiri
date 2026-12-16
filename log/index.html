@@ -23,6 +23,7 @@
       <a href="#soal-1a-q">Soal 1a · KQ = 15</a>
       <a href="#soal-1b">Soal 1b · Perbaikan kode</a>
       <a href="#soal-2a">Soal 2a · Branch and bound</a>
+      <a href="#soal-3a">Soal 3a · UCS dan A*</a>
     </nav>
   </aside>
 
@@ -139,6 +140,24 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai perhitungan matriks tereduksi dari AI karena hasil reduksi akar 17 + 1 = 18 sesuai dengan hitungan manual saya. Saya menyesuaikan penomoran simpul dan aturan <em>tie-break</em> dengan ketentuan di PDF. Saya memberi nomor sesuai urutan pembangkitan dan mendahulukan nomor terkecil jika beberapa simpul hidup memiliki ĉ minimum yang sama.</p>
+      </section>
+    </article>
+    <article id="soal-3a" tabindex="-1" aria-labelledby="judul-3a">
+      <h2 id="judul-3a">Soal 3a · UCS dan A*</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut soal 3a layanan ambulan (d3=4, jd tol B-T = 12 menit). tolong bikinin tabel langkah simpul-E sm simpul hidup buat UCS dan A* dari S ke T. pastiin format agenda pake simpul_jalur-g kayak D_SA-16, anak urut abjad, ga boleh muter simpul yg sama, sm kalo seri ambil yg masuk agenda duluan.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Kedua metode menemukan S → A → C → E → T dalam 18 menit. Setiap entri agenda menyimpan satu jalur. Contohnya, <span>D<sub>SA</sub>-16</span> berarti S → A → D dengan g = 16 menit.</p>
+        <p><strong>UCS</strong> mengekspansi S, A, C, B, E, lalu D. Pada langkah 4, <span>T<sub>SAC</sub>-19</span> tetap di depan <span>D<sub>SB</sub>-19</span> karena jalur lewat C masuk satu langkah lebih dulu.</p>
+        <p><strong>A*</strong> mengekspansi S, A, C, lalu E. Setelah C, nilai f untuk E adalah 17, sedangkan jalur langsung dari C ke T bernilai 19. Melalui E, A* menemukan jalur ke T dengan f = 18. Nilai f ditulis terpisah agar angka setelah tanda hubung tetap menunjukkan g.</p>
+        <p>UCS mengambil T pada langkah 7 dan A* pada langkah 5. Karena T tidak membangkitkan anak, jumlah ekspansinya masing-masing 6 dan 4.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai kedua tabel untuk membandingkan urutan ekspansi UCS dan A*. Saya membetulkan notasi jalur dalam agenda agar sesuai dengan contoh di PDF. Jalur sebelum simpul terakhir ditulis sebagai subskrip, lalu waktu tempuh g ditulis setelah tanda hubung, misalnya <span>D<sub>SA</sub>-16</span>.</p>
       </section>
     </article>
     <footer lang="en">
