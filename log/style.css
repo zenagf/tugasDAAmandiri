@@ -44,6 +44,7 @@ body:has(#soal-1b:target) a[href="#soal-1b"],
 body:has(#soal-2a:target) a[href="#soal-2a"],
 body:has(#soal-2b:target) a[href="#soal-2b"],
 body:has(#soal-3a:target) a[href="#soal-3a"],
+body:has(#soal-3b:target) a[href="#soal-3b"],
 body:has(#soal-4:target) a[href="#soal-4"] {
   background: var(--ink);
   color: white;

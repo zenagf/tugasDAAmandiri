@@ -25,6 +25,7 @@
       <a href="#soal-2a">Soal 2a · Branch and bound</a>
       <a href="#soal-2b">Soal 2b · Program dinamis</a>
       <a href="#soal-3a">Soal 3a · UCS dan A*</a>
+      <a href="#soal-3b">Soal 3b · Heuristik A*</a>
       <a href="#soal-4">Soal 4 · Runut-balik</a>
     </nav>
   </aside>
@@ -179,6 +180,23 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai kedua tabel untuk membandingkan urutan ekspansi UCS dan A*. Saya membetulkan notasi jalur dalam agenda agar sesuai dengan contoh di PDF. Jalur sebelum simpul terakhir ditulis sebagai subskrip, lalu waktu tempuh g ditulis setelah tanda hubung, misalnya <span>D<sub>SA</sub>-16</span>.</p>
+      </section>
+    </article>
+    <article id="soal-3b" tabindex="-1" aria-labelledby="judul-3b">
+      <h2 id="judul-3b">Soal 3b · Heuristik A*</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg lanjut soal 3b ya. hitung h* tiap simpul, cek admissible apa engga, jelasin kenapa A* tetep optimal pake tabel f tadi, trus cari h(B) paling informatif yg admissible buat semua d3.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Dengan tol B–T selama 12 menit, nilai h* untuk S, A, B, C, D, E, T berturut-turut adalah 18, 13, 12, 10, 17, 6, dan 0 menit. Hanya B yang melanggar syarat h(n) ≤ h*(n). Estimasi 15 menit melebihi waktu sebenarnya 12 menit, sehingga h tidak admissible.</p>
+        <p>Menurut tabel Soal 3a, A* memilih S, A, C, E, lalu T dengan f berturut-turut 12, 15, 16, 17, dan 18. Jalur lewat C langsung ke T bernilai 19. B menunggu dengan f = 9 + 15 = 24. Sekalipun estimasi di B tepat, jalur tercepat lewat B tetap memerlukan 9 + 12 = 21 menit. Jadi, A* tetap menemukan rute optimum <strong>S → A → C → E → T dalam 18 menit</strong>.</p>
+        <p>Tanpa tol, rute tercepat dari B ke T perlu 27 menit. Waktu tol berkisar dari 4 hingga 22 menit. Nilai tetap terbesar yang aman untuk semua varian adalah <strong>h(B) = 4 menit</strong>. Pada varian ini, f(B) turun menjadi 13. A* kini memeriksa B sebelum A sehingga jumlah ekspansi naik dari 4 menjadi 5.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya memakai hasil perhitungan h* dan urutan f karena keduanya menjelaskan mengapa estimasi berlebih di B tidak mengubah rute optimum. Saya membedakan waktu sebenarnya pada varian saya dari nilai tetap yang aman untuk semua varian, lalu menunjukkan dampaknya pada jumlah ekspansi.</p>
       </section>
     </article>
     <article id="soal-4" tabindex="-1" aria-labelledby="judul-4">
