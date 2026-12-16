@@ -21,6 +21,7 @@
       <a href="#varian">Pemeriksaan varian</a>
       <a href="#soal-1a">Soal 1a · KP = 56</a>
       <a href="#soal-1a-q">Soal 1a · KQ = 15</a>
+      <a href="#soal-1b">Soal 1b · Perbaikan kode</a>
     </nav>
   </aside>
 
@@ -89,6 +90,25 @@
       <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
         <p>Saya memakai kedua tabel karena urutan probe memperlihatkan pengaruh nilai 2048 pada pencarian di Q. Saya merapikan beberapa kalimat agar penjelasan tentang perbedaan sebaran data P dan Q lebih enak dibaca.</p>
+      </section>
+    </article>
+    <article id="soal-1b" tabindex="-1" aria-labelledby="judul-1b">
+      <h2 id="judul-1b">Soal 1b · Perbaikan kode</h2>
+      <section class="prompt">
+        <h2>Gamma</h2>
+        <p>skrg cek kode python soal 1b di pdf. selain line 7 (i = mid bikin infinite loop pas mid == i), line 4 jg bahaya kan kalo A[j] == A[i] (ZeroDivisionError fatal gitu rek) atau K di luar range A[i]..A[j] (IndexError gituan lah intine)? tolong list nomor baris, input pemicu, akibat, sama perbaikannya. sekalian bikin &amp; run script pythonnya buat bukti eksekusi KP=56, KQ=15, sm 1 angka yg ga ada di larik/arreay.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p><strong>Baris 8.</strong> Pada A = [10, 20] dan K = 15, mid dan i sama-sama 0. Perintah <code>i = mid</code> membuat pencarian mengulang langkah yang sama. Ganti dengan <code>i = mid + 1</code>. Baris 7 hanya memeriksa kondisi.</p>
+        <p><strong>Baris 4.</strong> Pada A = [7, 7] dan K = 7, penyebutnya nol sehingga muncul <code>ZeroDivisionError</code>. Setelah memastikan K berada dalam rentang, langsung kembalikan i jika kedua nilai ujung sama.</p>
+        <p><strong>Baris 3–5.</strong> Pada A = [10, 20] dan K = 30, baris 4 menghasilkan mid = 2. Baris 5 memicu <code>IndexError</code> saat membaca A[2]. Tambahkan <code>and A[i] &lt;= K &lt;= A[j]</code> ke syarat perulangan di baris 3.</p>
+        <p>Dengan indeks mulai dari 0, hasil eksekusi untuk KP = 56 di P adalah 6 dan KQ = 15 di Q adalah 9. Pencarian 55 di P menghasilkan −1.</p>
+        <p>Nama <code>kiri</code> dan <code>kanan</code> bisa memperjelas peran <code>i</code> dan <code>j</code>.</p>
+      </section>
+      <section class="prompt">
+        <h2>Catatan penggunaan AI</h2>
+        <p>Saya hanya memakai perbaikan untuk mencegah perulangan tak berujung, pembagian dengan nol, dan akses indeks di luar rentang. Saya menolak saran mengganti nama variabel agar kode mudah dibandingkan dengan kode asli di soal.</p>
       </section>
     </article>
     <footer lang="en">

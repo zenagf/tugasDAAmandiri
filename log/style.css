@@ -39,7 +39,8 @@ nav a {
 nav a + a { margin-top: .5rem; }
 body:not(:has(article:not(#varian):target)) a[href="#varian"],
 body:has(#soal-1a:target) a[href="#soal-1a"],
-body:has(#soal-1a-q:target) a[href="#soal-1a-q"] {
+body:has(#soal-1a-q:target) a[href="#soal-1a-q"],
+body:has(#soal-1b:target) a[href="#soal-1b"] {
   background: var(--ink);
   color: white;
 }
