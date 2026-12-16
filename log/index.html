@@ -127,8 +127,18 @@
         <p>Dari 24 kemungkinan penugasan, hanya satu yang mencapai 26 jam, yaitu a → 4, b → 2, c → 3, d → 1. Ongkosnya 9 + 2 + 3 + 12 = 26 jam.</p>
       </section>
       <section class="prompt">
+        <h2>Gamma</h2>
+        <p>cek lagi pohon ruang statusnya ya, pastiin penomoran simpul urut sesuai urutan dibangkitkan (akar = simpul 1, anak2nya 2..5 dst) sm kalo ada ĉ yg seri yg dipilih jadi simpul-E nomor simpul terkecil.</p>
+      </section>
+      <section>
+        <h2>Codex</h2>
+        <p>Penomoran 1–14 sudah sesuai PDF. Akar 1 membangkitkan 2–5. Simpul 2 membangkitkan 6–8, simpul 5 membangkitkan 9–11, simpul 10 membangkitkan 12–13, lalu simpul 13 membangkitkan 14.</p>
+        <p>Jika beberapa simpul hidup memiliki ĉ minimum yang sama, pilih nomor terkecil. Pada ĉ = 28, urutannya 4, 6, 8. Pada ĉ = 36, urutannya 3, 11. Kedua kelompok ini tidak pernah menjadi minimum saat pemilihan.</p>
+        <p>Simpul 10, 13, dan 14 sama-sama bernilai 26, tetapi masing-masing baru muncul setelah induknya dipilih. Ketiganya tidak bersaing dalam satu langkah. Urutan simpul-E tetap 1 → 2 → 5 → 10 → 13 → 14.</p>
+      </section>
+      <section class="prompt">
         <h2>Catatan penggunaan AI</h2>
-        <p>Hasil reduksi awal 17 + 1 = 18 dipertahankan karena sesuai dengan hitungan manual. AI membantu menghitung batas setiap anak dan menyusun pohon ruang status. Hasilnya dicek dengan membandingkan semua 24 penugasan.</p>
+        <p>Saya memakai perhitungan matriks tereduksi dari AI karena hasil reduksi akar 17 + 1 = 18 sesuai dengan hitungan manual saya. Saya menyesuaikan penomoran simpul dan aturan <em>tie-break</em> dengan ketentuan di PDF. Saya memberi nomor sesuai urutan pembangkitan dan mendahulukan nomor terkecil jika beberapa simpul hidup memiliki ĉ minimum yang sama.</p>
       </section>
     </article>
     <footer lang="en">
